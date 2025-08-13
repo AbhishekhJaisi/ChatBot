@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProBot - Chat Application</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* --- Basic Setup & Body --- */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f7fafc; /* Lighter gray background */
+      margin: 0;
+      color: #1a202c; /* Darker text color for better contrast */
+    }
+
+    /* --- Navigation Bar --- */
+    .navbar {
+      background-color: #1a202c; /* Classic black/dark gray */
+      color: white;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 60px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .nav-logo {
+      font-weight: bold;
+      font-size: 1.5rem;
+    }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      margin-left: 10px;
+      transition: background-color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background-color: #4a5568; /* A slightly lighter gray for hover/active */
+    }
+    #mobile-menu-button {
+      display: none; /* Hidden on desktop */
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* --- Main Content & Page Sections --- */
+    main {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    .page-section {
+      display: none; /* Hide all sections by default */
+      background-color: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      border: 1px solid #e2e8f0;
+    }
+    .page-section.active {
+      display: block; /* Show only the active section */
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-top: 0;
+    }
+    p {
+      line-height: 1.6;
+    }
+    .features-list {
+        list-style: none;
+        padding-left: 0;
+    }
+    .features-list li {
+        margin-bottom: 1rem;
+    }
+
+    /* --- Chat Interface --- */
+    #chatBox {
+      height: 400px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .message-bubble {
+      padding: 10px 15px;
+      border-radius: 15px;
+      max-width: 70%;
+      line-height: 1.5;
+    }
+    .user-message {
+      background-color: #2d3748; /* Dark gray for user messages */
+      color: white;
+      align-self: flex-end;
+    }
+    .bot-message {
+      background-color: #e2e8f0; /* Light gray for bot messages */
+      color: #1a202c;
+      align-self: flex-start;
+    }
+    #chatForm {
+      display: flex;
+      gap: 10px;
+    }
+    #chatInput {
+      flex-grow: 1;
+      padding: 10px 15px;
+      border: 1px solid #cbd5e0;
+      border-radius: 20px;
+      font-size: 1rem;
+    }
+    #sendButton {
+      background-color: #2d3748;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    #sendButton:hover {
+      background-color: #1a202c;
+    }
+    #sendButton:disabled {
+        background-color: #a0aec0; /* Lighter gray when disabled */
+        cursor: not-allowed;
+    }
+
+    /* --- Responsive Design for Mobile --- */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none; /* Hide desktop links */
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background-color: #1a202c;
+        padding: 1rem 0;
+        z-index: 10;
+      }
+      .nav-links.open {
+        display: flex; /* Show links when mobile menu is open */
+      }
+      .nav-links li {
+        text-align: center;
+        margin: 0.5rem 0;
+      }
+      #mobile-menu-button {
+        display: block; /* Show hamburger button */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-logo">ProBot</div>
+    <ul class="nav-links" id="nav-links-list">
+      <li><a href="#home" class="nav-link">Home</a></li>
+      <li><a href="#features" class="nav-link">Features</a></li>
+      <li><a href="#chat" class="nav-link">Chat</a></li>
+      <li><a href="#support" class="nav-link">Support</a></li>
+    </ul>
+    <button id="mobile-menu-button">&#9776;</button> <!-- Hamburger Icon -->
+  </nav>
+
+  <!-- Main Content Area -->
+  <main>
+    <!-- Home Section -->
+    <section id="home" class="page-section">
+      <h1>Welcome to ProBot</h1>
+      <p>This is a demonstration of a modern, responsive chat application. It features a clean user interface and an intelligent chatbot with a powerful AI backend.</p>
+      <p>Navigate to the <a href="#chat" class="nav-link-internal" style="color: #2b6cb0; text-decoration: underline;">Chat</a> section to start a conversation with the AI assistant.</p>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="page-section">
+      <h1>Key Features</h1>
+      <ul class="features-list">
+        <li><strong>Intelligent Bot:</strong> Features a powerful AI backend for natural and context-aware conversations.</li>
+        <li><strong>Single-Page Application (SPA):</strong> Seamless navigation between sections without page reloads.</li>
+        <li><strong>Responsive Design:</strong> A clean interface that works well on desktops, tablets, and mobile phones.</li>
+      </ul>
+    </section>
+
+    <!-- Chat Section -->
+    <section id="chat" class="page-section">
+      <div id="chatBox">
+        <div class="message-bubble bot-message">
+          Hello! I'm ProBot, your personal assistant. How can I help you today?
+        </div>
+      </div>
+      <form id="chatForm">
+        <input type="text" id="chatInput" placeholder="Type your message..." autocomplete="off" required>
+        <button type="submit" id="sendButton">Send</button>
+      </form>
+    </section>
+
+    <!-- Support Section -->
+    <section id="support" class="page-section">
+      <h1>Support</h1>
+      <p>If you have any questions or encounter issues, please feel free to reach out.</p>
+      <p><strong>Email:</strong> support@probot-example.com</p>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // --- Element References ---
+      const navLinks = document.querySelectorAll('.nav-link');
+      const internalNavLinks = document.querySelectorAll('.nav-link-internal');
+      const pageSections = document.querySelectorAll('.page-section');
+      const mobileMenuButton = document.getElementById('mobile-menu-button');
+      const navLinksList = document.getElementById('nav-links-list');
+      const chatBox = document.getElementById('chatBox');
+      const chatForm = document.getElementById('chatForm');
+      const chatInput = document.getElementById('chatInput');
+      const sendButton = document.getElementById('sendButton');
+
+      // --- Navigation Logic ---
+      const updateView = (targetId) => {
+        // Hide all sections
+        pageSections.forEach(section => section.classList.remove('active'));
+        // Show the target section
+        const targetSection = document.getElementById(targetId);
+        if (targetSection) targetSection.classList.add('active');
+
+        // Update active link style
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${targetId}`);
+        });
+        
+        // Close mobile menu
+        navLinksList.classList.remove('open');
+      };
+
+      const handleNavClick = (e) => {
+        e.preventDefault();
+        const targetId = e.currentTarget.getAttribute('href').substring(1);
+        window.location.hash = targetId;
+        updateView(targetId);
+      };
+
+      navLinks.forEach(link => link.addEventListener('click', handleNavClick));
+      internalNavLinks.forEach(link => link.addEventListener('click', handleNavClick));
+      
+      mobileMenuButton.addEventListener('click', () => {
+        navLinksList.classList.toggle('open');
+      });
+
+      // Show initial page based on URL hash or default to home
+      const initialTarget = window.location.hash ? window.location.hash.substring(1) : 'home';
+      updateView(initialTarget);
+
+      // --- Chat Logic ---
+      const appendMessage = (text, type) => {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message-bubble ${type}-message`;
+        
+        if (type === 'typing') {
+            messageDiv.id = 'typing-indicator';
+            // Simple text-based typing indicator
+            messageDiv.textContent = 'Typing...';
+        } else {
+            messageDiv.textContent = text;
+        }
+        
+        chatBox.appendChild(messageDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      };
+
+      const fetchBotReply = async (userText) => {
+        const apiKey = ""; // API Key is handled by the environment, leave empty.
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+        const payload = { contents: [{ parts: [{ text: userText }] }] };
+
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) throw new Error(`API error: ${response.statusText}`);
+          const data = await response.json();
+          return data.candidates[0].content.parts[0].text.trim();
+        } catch (error) {
+          console.error("Fetch Error:", error);
+          return "Sorry, I'm having trouble connecting right now.";
+        }
+      };
+
+      chatForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const userMessage = chatInput.value.trim();
+        const lowerCaseMessage = userMessage.toLowerCase();
+
+        if (!userMessage) return;
+
+        appendMessage(userMessage, 'user');
+        chatInput.value = '';
+        sendButton.disabled = true;
+
+        // --- Custom Response Logic ---
+        if (lowerCaseMessage.includes("who created you") || lowerCaseMessage.includes("who made you")) {
+            setTimeout(() => {
+                appendMessage("I was created by Abhishekh.", 'bot');
+                sendButton.disabled = false;
+            }, 500); // Short delay to simulate thought
+            return; // Stop here and don't call the API
+        }
+
+        // --- Default API Call Logic ---
+        appendMessage('', 'typing');
+
+        const botReply = await fetchBotReply(userMessage);
+
+        const typingIndicator = document.getElementById('typing-indicator');
+        if (typingIndicator) typingIndicator.remove();
+
+        appendMessage(botReply, 'bot');
+        sendButton.disabled = false;
+      });
+    });
+  </script>
+</body>
+</html>
